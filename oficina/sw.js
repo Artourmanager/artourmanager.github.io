@@ -1,5 +1,5 @@
 /* Mi oficina: funciona sin conexión y recibe los avisos */
-const V='oficina-2',FIJOS=['./','./app.js','./voz.js','./datos.js','./three.min.js','./supabase.js','./letra.woff2','./icono-192.png','./manifest.webmanifest'];
+const V='oficina-3',FIJOS=['./','./app.js','./voz.js','./instala.js','./datos.js','./three.min.js','./supabase.js','./letra.woff2','./icono-192.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FIJOS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('oficina-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

@@ -120,7 +120,7 @@ header{padding-top:calc(24px + env(safe-area-inset-top,0px))}@media(max-width:76
 #puerta>*{width:min(380px,100%)}#puerta img{width:84px;height:84px;border-radius:19px;border:1px solid var(--line);margin-bottom:22px;justify-self:start;display:block}
 #puerta h1{margin-bottom:8px;font-size:30px}#puerta p{margin:0 0 18px;color:var(--mute)}#puerta form{display:grid;gap:16px}#puerta ol{margin:0 0 22px;padding-left:20px;display:grid;gap:10px}#puerta .note:empty{display:none}
 body[data-puerta=espera] #puerta>div,body[data-puerta=entrar] #p-instala,body[data-puerta=instalar] #p-entra{display:none}
-header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[data-tab=ajustes] header #avisos{display:none}#dudas h2{margin-bottom:10px}
+header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[data-tab=ajustes] header :is(#avisos,#inst){display:none}#i-pasos{margin:0;padding-left:22px;display:block;list-style:decimal}#i-pasos li{display:list-item;border:0;padding:4px 0}#i-pasos[hidden]{display:none}#dudas h2{margin-bottom:10px}
 .aju section{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start}.aju section:first-of-type{border:0}.aju h2{margin:0!important}.aju p{margin:0;color:var(--mute);max-width:60ch}.aju form{display:grid;gap:12px;width:min(480px,100%)}
 .res{white-space:normal;overflow-wrap:anywhere}.res p{margin:0 0 12px}.res ul{margin:0 0 12px;padding-left:20px}.res h4{margin:16px 0 6px;font-size:17px}
 .st li button.ver{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -130,7 +130,7 @@ header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[d
 <div id="puerta"><div id="p-instala"><img src="./icono-192.png" alt=""><h1>Pon tu oficina en el iPhone</h1><p>Se abre a pantalla completa y te avisa ella misma.</p><ol><li>Toca el botón Compartir de Safari, el cuadrado con la flecha. Puede estar dentro de los tres puntos.</li><li>Elige «Añadir a pantalla de inicio» y después «Añadir».</li><li>Cierra Safari y abre «Mi oficina» desde su icono.</li></ol><button class="alt" id="seguir">Seguir en el navegador</button></div>
 <div id="p-entra"><img src="./icono-192.png" alt=""><h1>Mi oficina</h1><p>Entra con tu usuario de Artour Billing.</p><form id="entrar"><label for="e-c">Correo<input id="e-c" type="email" autocomplete="username" required></label><label for="e-p">Contraseña<input id="e-p" type="password" autocomplete="current-password" required></label><button class="go" id="e-b">Entrar</button><span class="note" id="e-r" role="status"></span></form></div></div>
 <header>
-  <h1><svg viewBox="150 170 724 684" aria-hidden="true"><g transform="translate(-10.0 0) translate(512 512) scale(1.12) translate(-512 -512)"><path d="M458 228H566L328.00 796H220Z" style="fill:var(--ink)"/><path d="M586 228L824 796H704L522.0 560V380.74Z" style="fill:light-dark(#8c96a2,#8c96a2)"/></g></svg>Mi oficina</h1><button class="alt" id="avisos" hidden>Activar avisos</button>
+  <h1><svg viewBox="150 170 724 684" aria-hidden="true"><g transform="translate(-10.0 0) translate(512 512) scale(1.12) translate(-512 -512)"><path d="M458 228H566L328.00 796H220Z" style="fill:var(--ink)"/><path d="M586 228L824 796H704L522.0 560V380.74Z" style="fill:light-dark(#8c96a2,#8c96a2)"/></g></svg>Mi oficina</h1><button class="alt" id="inst" hidden>Instalar app</button><button class="alt" id="avisos" hidden>Activar avisos</button>
   <p id="resumen">Abriendo la oficina…</p>
 </header>
 <form class="pide" id="pide"><label for="p-t" class="sr">¿Qué necesitas?</label><textarea id="p-t" rows="1" required placeholder="¿Qué necesitas?"></textarea><button class="go" id="p-b">Pedir</button><p id="p-r" role="status" hidden></p></form>
@@ -138,7 +138,7 @@ header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[d
 <section class="asu" id="asu"><div id="dudas" hidden><h2>Te preguntan</h2><ul id="ldudas"></ul></div><h2>Asuntos</h2><p class="sub" id="asub">Cargando…</p><ul id="abiertos"></ul>
  <form id="nuevo"><label for="n-t">Apuntar un asunto<input id="n-t" required maxlength="140" placeholder="Ej.: renovar el seguro del coche"></label><label for="n-f">Fecha límite, si la tiene<input id="n-f" type="date"></label><button class="go">Apuntar</button></form>
  <p class="note" id="asav" role="status"></p>
- <details id="dhechos" hidden><summary>Hechos</summary><ul id="hechos"></ul></details></section><section class="des aju"><section><h2>Avisos</h2><p id="a-est" role="status"></p><button class="go" id="a-si" hidden>Activar avisos</button><button class="alt" id="a-probar" hidden>Enviar uno de prueba</button></section>
+ <details id="dhechos" hidden><summary>Hechos</summary><ul id="hechos"></ul></details></section><section class="des aju"><section id="s-inst"><h2>App</h2><p id="i-est" role="status"></p><button class="go" id="i-si" hidden>Instalar</button><ol id="i-pasos" hidden></ol></section><section><h2>Avisos</h2><p id="a-est" role="status"></p><button class="go" id="a-si" hidden>Activar avisos</button><button class="alt" id="a-probar" hidden>Enviar uno de prueba</button></section>
 <section><h2>Conexión con el equipo</h2><p id="c-est" role="status">Comprobando…</p><form id="conecta"><div id="c-lab" hidden style="display:grid;gap:12px"><label for="c-valor">Clave de conexión<input id="c-valor" type="password" autocomplete="off" placeholder="sk-ant-…"></label><button class="go">Conectar</button></div></form><button class="alt" id="c-cambia" hidden>Cambiar la clave</button></section>
 <section><h2>Sesión</h2><button class="alt" id="salir">Cerrar sesión en este dispositivo</button></section></section><div class="st">
   <section><h2>Encargos</h2><ul id="lista"><li>Aún no hay encargos. Elige a alguien del equipo para darle el primero.</li></ul><div id="sconv" hidden><h2>Lo que hablan entre ellos</h2><ul id="conv"></ul></div></section>
@@ -175,6 +175,6 @@ header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[d
 <script src="./three.min.js"></script>
 <script src="./supabase.js"></script>
 <script src="./app.js"></script>
-<script src="./voz.js"></script>
+<script src="./voz.js"></script><script src="./instala.js"></script>
 <script src="./datos.js"></script>
 </body></html>
