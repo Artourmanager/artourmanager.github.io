@@ -8,7 +8,8 @@ async function repasa(c){for(const o of oye.get(c)||[]){try{o.si((await trae(c))
 const pend={};const pronto=c=>{clearTimeout(pend[c]);pend[c]=setTimeout(()=>repasa(c),150)};
 const guarda=async(c,id,parche)=>{const {error}=await sb.rpc('oficina_guarda',{coleccion:c,id,parche});if(error)throw error;pronto(c)};
 const llama=async(accion,x={})=>{const {data:{session}}=await sb.auth.getSession();const r=await fetch(URL_+'/functions/v1/oficina',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(session?.access_token||'')},body:JSON.stringify({accion,...x})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'fallo'),{codigo:j.error});return j};
-window.datos={guarda,llama,mira(c,si,no){oye.set(c,[...(oye.get(c)||[]),{si,no}]);repasa(c)}};
+const hilo=async a=>{const {data,error}=await sb.from('oficina').select('id,data').eq('coleccion','encargos').eq('data->>agente',a).is('data->>tarea',null).order('data->creado',{ascending:false}).limit(40);if(error)throw error;return data.map(x=>({...x.data,id:x.id}))};
+window.datos={guarda,llama,hilo,mira(c,si,no){oye.set(c,[...(oye.get(c)||[]),{si,no}]);repasa(c)}};
 
 /* ---------- Avisos ---------- */
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),puesta=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;

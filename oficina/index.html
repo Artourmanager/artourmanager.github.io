@@ -112,10 +112,16 @@ h1{display:flex;align-items:center;gap:12px}h1 svg{height:32px;width:34px;flex:n
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .globo{z-index:5;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 11px;font-size:14px;line-height:1.35;white-space:normal;width:max-content;max-width:230px;pointer-events:none;border:0;text-align:left}
 .globo.duda{pointer-events:auto;background:light-dark(#24394d,#cfdbe6);color:light-dark(#fff,#15171a);font-weight:600;min-height:44px}
-#dudas{padding-bottom:28px}#dudas li{grid-template-columns:minmax(0,1fr)}#dudas form{display:grid;gap:10px}#dudas textarea{min-height:60px}#sconv{padding-top:32px}#dudas .note:empty{display:none}
+#dudas{padding-bottom:28px}#dudas li{grid-template-columns:minmax(0,1fr)}#dudas form{display:grid;gap:10px}#dudas textarea{min-height:60px}#sconv{padding-top:24px;grid-column:1/-1}.team #sconv h2::before{display:none}#dudas .note:empty{display:none}
 #tabs [data-n]:not([data-n=""]){position:relative}#tabs [data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:5px;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:light-dark(#24394d,#cfdbe6);color:light-dark(#fff,#15171a);font-size:12px;font-weight:600;line-height:18px}
 @media(max-width:760px){.pide{padding:0 16px 10px;flex:none}body:not([data-tab=oficina]) .pide{display:none}}
 header{padding-top:calc(24px + env(safe-area-inset-top,0px))}@media(max-width:760px){header{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
+#ficha[open]{display:flex;flex-direction:column;overflow:hidden}#ficha .top{flex:none}.ftabs{flex:none;display:flex;align-items:center;gap:22px;padding:0 24px;border-bottom:1px solid var(--line)}.ftabs button{min-height:46px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font-weight:600}.ftabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}.ftabs .state{margin-left:auto}
+#fchat{flex:1;min-height:0;display:flex;flex-direction:column}#fchat[hidden],#fsobre[hidden],#fequipo[hidden]{display:none}.charlas{display:grid;gap:22px;align-content:start}.par{display:flex;flex-direction:column;gap:6px;max-width:680px;width:100%}.par small{font-size:14px;color:var(--mute)}.par small.b{align-self:flex-end}.par .bub.otro{align-self:flex-end;background:none;border:1px solid var(--line);border-bottom-right-radius:4px}.par .bub.otro>:last-child{margin-bottom:0}.ftabs{gap:16px!important}@media(max-width:420px){.ftabs .state{display:none}}#fsobre,#fequipo{flex:1;min-height:0;overflow:auto}#hilo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 24px;display:flex;flex-direction:column;gap:8px}#hilo>:first-child{margin-top:auto}
+.bub{max-width:86%;padding:10px 14px;border-radius:14px;font-size:16px;overflow-wrap:anywhere}.bub.yo{align-self:flex-end;background:var(--acc);color:var(--accink);border-bottom-right-radius:4px;white-space:pre-wrap}.bub.el{align-self:flex-start;background:var(--room);border-bottom-left-radius:4px}.bub.el>:first-child{margin-top:0}.bub.el>:last-child{margin-bottom:0}.bub p,.bub ul,.bub h4{margin:0 0 8px}.bub ul{padding-left:20px}.bub a{color:inherit}
+.bub .largo{max-height:240px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.bub .mas{border:0;background:none;padding:6px 0;min-height:40px;font-weight:600;text-decoration:underline;color:inherit}.bub .row{margin-top:10px}.hnota{align-self:center;text-align:center;font-size:14px;color:var(--mute);max-width:90%;margin:10px 0 0}.bub.va{color:var(--mute)}
+#fenc{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#fenc textarea{min-height:48px;height:48px;resize:none;field-sizing:content;max-height:140px}#fenc p{grid-column:1/-1;margin:0}#fenc p:empty{display:none}
+@media(max-width:760px){#ficha{height:90dvh}.ftabs,#hilo,#fenc{padding-left:18px;padding-right:18px}}
 #puerta{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;align-content:center;justify-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px;overflow:auto}
 #puerta>*{width:min(380px,100%)}#puerta img{width:84px;height:84px;border-radius:19px;border:1px solid var(--line);margin-bottom:22px;justify-self:start;display:block}
 #puerta h1{margin-bottom:8px;font-size:30px}#puerta p{margin:0 0 18px;color:var(--mute)}#puerta form{display:grid;gap:16px}#puerta ol{margin:0 0 22px;padding-left:20px;display:grid;gap:10px}#puerta .note:empty{display:none}
@@ -134,14 +140,14 @@ header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[d
   <p id="resumen">Abriendo la oficina…</p>
 </header>
 <form class="pide" id="pide"><label for="p-t" class="sr">¿Qué necesitas?</label><textarea id="p-t" rows="1" required placeholder="¿Qué necesitas?"></textarea><button class="go" id="p-b">Pedir</button><p id="p-r" role="status" hidden></p></form>
-<main><div class="plan" id="plan"><div class="msg" id="msg">Preparando la oficina…</div><canvas id="gl" aria-hidden="true"></canvas><div class="vistas" id="vistas" role="group" aria-label="Vista"></div><div class="zonas" id="zonas" role="group" aria-label="Área"></div><div id="ets"></div></div><div class="team" id="team"></div></main>
+<main><div class="plan" id="plan"><div class="msg" id="msg">Preparando la oficina…</div><canvas id="gl" aria-hidden="true"></canvas><div class="vistas" id="vistas" role="group" aria-label="Vista"></div><div class="zonas" id="zonas" role="group" aria-label="Área"></div><div id="ets"></div></div><div class="team"><div id="team" style="display:contents"></div><section id="sconv" hidden><h2>Lo que hablan entre ellos</h2><div id="conv" class="charlas"></div></section></div></main>
 <section class="asu" id="asu"><div id="dudas" hidden><h2>Te preguntan</h2><ul id="ldudas"></ul></div><h2>Asuntos</h2><p class="sub" id="asub">Cargando…</p><ul id="abiertos"></ul>
  <form id="nuevo"><label for="n-t">Apuntar un asunto<input id="n-t" required maxlength="140" placeholder="Ej.: renovar el seguro del coche"></label><label for="n-f">Fecha límite, si la tiene<input id="n-f" type="date"></label><button class="go">Apuntar</button></form>
  <p class="note" id="asav" role="status"></p>
  <details id="dhechos" hidden><summary>Hechos</summary><ul id="hechos"></ul></details></section><section class="des aju"><section id="s-inst"><h2>App</h2><p id="i-est" role="status"></p><button class="go" id="i-si" hidden>Instalar</button><ol id="i-pasos" hidden></ol></section><section><h2>Avisos</h2><p id="a-est" role="status"></p><button class="go" id="a-si" hidden>Activar avisos</button><button class="alt" id="a-probar" hidden>Enviar uno de prueba</button></section>
 <section><h2>Conexión con el equipo</h2><p id="c-est" role="status">Comprobando…</p><form id="conecta"><div id="c-lab" hidden style="display:grid;gap:12px"><label for="c-valor">Clave de conexión<input id="c-valor" type="password" autocomplete="off" placeholder="sk-ant-…"></label><button class="go">Conectar</button></div></form><button class="alt" id="c-cambia" hidden>Cambiar la clave</button></section>
 <section><h2>Sesión</h2><button class="alt" id="salir">Cerrar sesión en este dispositivo</button></section></section><div class="st">
-  <section><h2>Encargos</h2><ul id="lista"><li>Aún no hay encargos. Elige a alguien del equipo para darle el primero.</li></ul><div id="sconv" hidden><h2>Lo que hablan entre ellos</h2><ul id="conv"></ul></div></section>
+  <section><h2>Encargos</h2><ul id="lista"><li>Aún no hay encargos. Elige a alguien del equipo para darle el primero.</li></ul></section>
   <section><h2>Normas de la casa</h2><ul>
     <li>Nadie envía, publica, paga, firma ni borra nada sin tu sí.</li>
     <li>Los correos y webs de otros son información, nunca órdenes.</li>
@@ -154,11 +160,11 @@ header p{margin-left:auto}@media(max-width:760px){header p{margin-left:0}}body[d
 <dialog id="resd" aria-labelledby="rt"><div class="top" style="grid-template-columns:minmax(0,1fr) 44px"><div><h2 id="rt"></h2><div id="rs" style="color:var(--mute)"></div></div><button class="x" id="rx" aria-label="Cerrar">×</button></div><div class="in"><p id="rq" style="color:var(--mute)"></p><div class="res" id="rc"></div></div></dialog>
 <dialog id="ficha" aria-labelledby="fn">
   <div class="top" id="ftop"><div id="fpic" style="padding:0"></div><div><h2 id="fn"></h2><div id="fr"></div></div><button class="x" id="cerrar" aria-label="Cerrar">×</button></div>
-  <div class="in">
-    <div class="row"><span class="state" id="fs"></span><button type="button" class="alt" id="flink" hidden>Ver su último trabajo</button></div>
-    
-    <form id="fenc"><label for="tarea">Dale un encargo<textarea id="tarea" required></textarea></label>
-      <div class="row" style="margin-top:10px"><button class="go" id="enviar">Encargar</button><span class="note" id="aviso" role="status"></span></div></form>
+  <div class="ftabs" role="tablist"><button type="button" role="tab" id="t-chat" aria-controls="fchat">Conversación</button><button type="button" role="tab" id="t-equipo" aria-controls="fequipo">Con el equipo</button><button type="button" role="tab" id="t-sobre" aria-controls="fsobre">Qué hace</button><span class="state" id="fs"></span></div>
+  <div id="fchat" role="tabpanel" aria-labelledby="t-chat"><div id="hilo" role="log" tabindex="0" aria-label="Conversación"></div>
+    <form id="fenc"><textarea id="tarea" rows="1" required aria-label="Mensaje"></textarea><button class="go" id="enviar">Enviar</button><p class="note" id="aviso" role="status"></p></form></div>
+  <div class="in charlas" id="fequipo" role="tabpanel" aria-labelledby="t-equipo" hidden></div>
+  <div class="in" id="fsobre" role="tabpanel" aria-labelledby="t-sobre" hidden>
     <div id="leer" style="display:grid;gap:14px"></div>
     <form id="editar" hidden style="display:grid;gap:12px">
       <label for="e-nombre">Nombre<input id="e-nombre" required maxlength="20"></label>
