@@ -271,7 +271,8 @@ function estado(id){if(!rutinas)return ['off','Conectando…'];if(!rut(id))retur
  if(l.some(e=>['cola','trabajando'].includes(e.estado)&&Date.now()-e.creado<VIVO))return ['work','Trabajando'];
  if(u?.estado==='fallo')return ['fail','No pudo con lo último'];
  return ['free',id==='recepcion'?'Te atiende':'Libre']}
-const dudas=()=>(consultas||[]).filter(c=>c.para==='arturo'&&c.estado==='abierta');
+/* De una tanda (lote) solo se enseña una pregunta cada vez */
+const dudas=()=>{const v=new Set();return (consultas||[]).filter(c=>c.para==='arturo'&&c.estado==='abierta'&&!(c.lote&&(v.has(c.lote)||!v.add(c.lote))))};
 const hora=d=>new Date(d).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 let visto='',visto3='';
 let curro=new Set();
@@ -295,13 +296,14 @@ let hilo=null,vhilo='',enteros=new Set();
 const dudaDe=id=>dudas().find(c=>c.de===id);
 async function traeHilo(id){if(!window.datos?.hilo)return;try{const l=await window.datos.hilo(id);if(abierta!==id)return;hilo=l.sort((a,b)=>a.creado-b.creado)}catch(e){if(abierta!==id)return;if(!hilo)$('hilo').innerHTML='<p class="hnota">No se ha podido cargar la conversación. Prueba otra vez.</p>';return}pintaHilo()}
 function globo(e){const m=String(e.texto||'').match(/^Es la RESPUESTA[\s\S]*?\nTU PREGUNTA: ([\s\S]*?)\nLA RESPUESTA: ([\s\S]*)$/),yo=t=>`<div class="bub yo">${esc(t)}</div>`,fin=['hecho','fallo'].includes(e.estado),r=String(e.resultado||'');
- let h=`<p class="hnota">${esc(hora(+e.creado))}${e.nota&&!m?'. '+esc(quien('recepcion'))+' le pasó tu encargo':''}</p>`;
+ let h=`<p class="hnota">${esc(hora(+e.creado))}${e.nota&&!m&&!/^Respuestas: /.test(e.nota)?'. '+esc(quien('recepcion'))+' le pasó tu encargo':''}</p>`;
  h+=m?`<div class="bub el">${texto(m[1])}</div>`+yo(m[2]):yo(e.nota||e.texto);
  if(fin&&r){const l=r.length>700&&!enteros.has(e.id);h+=`<div class="bub el">${l?`<div class="largo">${texto(r)}</div><button type="button" class="mas" data-mas="${esc(e.id)}">Leer entero</button>`:texto(r)}</div>`}
  else h+=`<div class="bub el va">${esc(situacion(e))}</div>`;return h}
-function pintaHilo(){if(!abierta||!hilo)return;const d=dudaDe(abierta),k=JSON.stringify([abierta,hilo.map(e=>[e.id,e.estado,e.resultado,Date.now()-e.creado>VIVO]),d?.id,[...enteros]]);if(k===vhilo)return;const mas=vhilo.includes('"'+abierta+'"')&&k.split('"')[1]===vhilo.split('"')[1],b=$('hilo'),abajo=!mas||b.scrollHeight-b.scrollTop-b.clientHeight<120,top=b.scrollTop;vhilo=k;
+function pintaHilo(){if(!abierta||!hilo)return;const d=dudaDe(abierta),k=JSON.stringify([abierta,hilo.map(e=>[e.id,e.estado,e.resultado,Date.now()-e.creado>VIVO]),d?.id,(consultas||[]).filter(c=>c.lote&&c.estado==='respondida').length,[...enteros]]);if(k===vhilo)return;const mas=vhilo.includes('"'+abierta+'"')&&k.split('"')[1]===vhilo.split('"')[1],b=$('hilo'),abajo=!mas||b.scrollHeight-b.scrollTop-b.clientHeight<120,top=b.scrollTop;vhilo=k;
  const o=d&&Array.isArray(d.opciones)?d.opciones.slice(0,4):[];
- b.innerHTML=(hilo.map(globo).join('')||(d?'':`<p class="hnota">Aún no habéis hablado. Escríbele o pulsa el micrófono.</p>`))+(d?`<div class="bub el">${texto(d.texto)}${o.length?`<div class="row">${o.map((x,i)=>`<button type="button" class="alt" data-op="${i}">${esc(x)}</button>`).join('')}</div>`:''}</div>`:'');
+ const lt=(consultas||[]).filter(c=>c.lote&&c.de===abierta&&c.para==='arturo'&&c.estado==='respondida').map(c=>({t:+c.respondido||0,h:`<div class="bub el">${texto(c.texto)}</div><div class="bub yo">${esc(c.respuesta)}</div>`}));
+ b.innerHTML=([...hilo.map(e=>({t:+e.creado,h:globo(e)})),...lt].sort((x,y)=>x.t-y.t).map(x=>x.h).join('')||(d?'':`<p class="hnota">Aún no habéis hablado. Escríbele o pulsa el micrófono.</p>`))+(d?`<div class="bub el">${texto(d.texto)}${o.length?`<div class="row">${o.map((x,i)=>`<button type="button" class="alt" data-op="${i}">${esc(x)}</button>`).join('')}</div>`:''}</div>`:'');
  b.scrollTop=abajo?b.scrollHeight:top}
 $('hilo').addEventListener('click',async e=>{const m=e.target.closest('[data-mas]'),o=e.target.closest('[data-op]');if(m){enteros.add(m.dataset.mas);const t=$('hilo').scrollTop;pintaHilo();$('hilo').scrollTop=t}
  if(o){const d=dudaDe(abierta);if(d){$('hilo').querySelectorAll('[data-op]').forEach(b=>b.disabled=true);await responde(d,String(d.opciones[+o.dataset.op]))}}});
@@ -380,6 +382,10 @@ function pintaCharlas(){const l=(consultas||[]).filter(c=>c.para!=='arturo'&&c.d
  if(abierta){const m=l.filter(c=>c.de===abierta||c.para===abierta);$('fequipo').innerHTML=m.map(charla).join('')||'<p class="hnota">Aún no ha hablado con ningún compañero.</p>'}}
 for(const i of ['conv','fequipo'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-e]'),x=b&&encargos.find(x=>x.id===b.dataset.e);if(x)verRes(x)});
 async function contesta(id,txt){const c=dudas().find(x=>x.id===id),li=document.querySelector(`[data-c="${CSS.escape(id)}"]`);if(!c||!txt||li?.dataset.ya)return;const st=li.querySelector('.note');li.dataset.ya=1;li.querySelectorAll('button').forEach(b=>b.disabled=true);st.textContent='Se lo digo…';
+ if(c.lote){const l=consultas.filter(x=>x.lote===c.lote),quedan=l.filter(x=>x.id!==id&&x.estado==='abierta').length;
+  try{if(!quedan){const t=l.slice().sort((x,y)=>y.creado-x.creado).map(x=>`- ${x.texto}\n  RESPUESTA: ${x.id===id?txt:x.respuesta}\n  DATOS: ${x.contexto||''}`).join('\n');const z=await lanzar(c.de,'Arturo ya ha contestado a todas tus preguntas de esta tanda. Haz ahora lo que toque con cada una.\n'+t,'Respuestas: '+(c.titulo||'tanda terminada'));if(!z.enviado)throw 0}
+   const d={estado:'respondida',respuesta:txt,respondido:Date.now()};await db.doc('consultas/'+id).update(d);consultas=consultas.map(x=>x.id===id?{...x,...d}:x);pintaDudas();vhilo='';pintaHilo();return true}
+  catch(e){delete li.dataset.ya;li.querySelectorAll('button').forEach(b=>b.disabled=false);st.textContent='No se ha guardado. Prueba otra vez.';return false}}
  const z=await lanzar(c.de,`Es la RESPUESTA a una consulta tuya. Sigue donde lo dejaste, sin empezar de cero y sin volver a preguntar lo mismo.\nTU PREGUNTA: ${c.texto}\nLA RESPUESTA: ${txt}`,`Respuesta a «${c.texto}»: ${txt}`,c.contexto);
  if(z.enviado){try{await db.doc('consultas/'+id).update({estado:'respondida',respuesta:txt,respondido:Date.now()})}catch(e){st.textContent='Le ha llegado, pero no se ha podido cerrar aquí.'}return true}
  delete li.dataset.ya;li.querySelectorAll('button').forEach(b=>b.disabled=false);st.textContent='No le ha llegado. Prueba otra vez.';return false}
