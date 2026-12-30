@@ -14,7 +14,7 @@ window.datos={guarda,llama,hilo,mira(c,si,no){oye.set(c,[...(oye.get(c)||[]),{si
 /* ---------- Avisos ---------- */
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),puesta=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 const reg='serviceWorker' in navigator?navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
-navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.pestana)location.hash=e.data.pestana;if(e.data?.nueva){nueva=true;renueva()}});
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.pestana)irA(e.data.pestana);if(e.data?.nueva){nueva=true;renueva()}});
 /* Versión nueva: se recarga sola, sin perder lo que se esté escribiendo */
 let nueva=false;const renueva=()=>{if(nueva&&(document.hidden||![...document.querySelectorAll('textarea,input:not([type=hidden])')].some(x=>x.value&&x.offsetParent)))location.reload()};
 const busca=()=>{document.hidden?renueva():reg.then(r=>r?.update()).catch(()=>{})};document.addEventListener('visibilitychange',busca);setInterval(busca,6e5);
@@ -24,7 +24,7 @@ async function apunta(){const r=await reg;if(!r)throw 0;const s=await r.pushMana
 function pintaAvisos(t){const ok=puede()&&Notification.permission==='granted';$('avisos').hidden=ok||!puede();$('a-probar').hidden=!ok;$('a-si').hidden=ok||!puede()||Notification.permission==='denied';
  $('a-est').textContent=t||(ok?'Activados en este dispositivo.':!puede()?(ios?'Para recibir avisos, abre la oficina desde el icono de la pantalla de inicio.':'Este navegador no admite avisos.'):Notification.permission==='denied'?'Están bloqueados. Actívalos en los ajustes del dispositivo, en Notificaciones, Mi oficina.':'Te avisa cuando alguien te pregunta o termina un encargo.')}
 async function activa(){try{if(await Notification.requestPermission()==='granted'){pintaAvisos('Un momento…');await apunta();pintaAvisos();await llama('probar')}else pintaAvisos()}catch(e){pintaAvisos('No se han podido activar. Prueba otra vez.')}}
-$('avisos').onclick=()=>{location.hash='ajustes';activa()};$('a-si').onclick=activa;
+$('avisos').onclick=()=>{irA('ajustes');activa()};$('a-si').onclick=activa;
 $('a-probar').onclick=async()=>{try{const r=await llama('probar');pintaAvisos(r.enviados.some(x=>x>=200&&x<300)?'Enviado. Debería llegarte en unos segundos.':'No ha salido. Cierra la app, ábrela y prueba otra vez.')}catch(e){pintaAvisos('No ha salido. Prueba otra vez.')}};
 
 /* ---------- Conexión con el equipo ---------- */

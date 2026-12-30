@@ -11,7 +11,7 @@ function pinta(){const p=puesta()||lista;$('inst').hidden=p;$('i-si').hidden=p||
  $('i-est').textContent=puesta()?'Estás usando la app instalada.':lista?'Instalada. Ábrela desde su icono.':'Con su icono, su ventana y sus avisos, sin abrir el navegador.'}
 $('i-pasos').innerHTML=PASOS.map(x=>`<li>${x}</li>`).join('');
 async function instala(){if(!pide)return;const e=pide;pide=null;e.prompt();const {outcome}=await e.userChoice;if(outcome==='accepted')lista=true;pinta()}
-$('inst').onclick=()=>{if(pide)instala();else{location.hash='ajustes';setTimeout(()=>$('s-inst').scrollIntoView({block:'center'}),60)}};
+$('inst').onclick=()=>{if(pide)instala();else{irA('ajustes');setTimeout(()=>$('s-inst').scrollIntoView({block:'center'}),60)}};
 $('i-si').onclick=instala;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;pinta()});
 addEventListener('appinstalled',()=>{lista=true;pide=null;pinta()});

@@ -391,7 +391,7 @@ async function contesta(id,txt){const c=dudas().find(x=>x.id===id),li=document.q
  delete li.dataset.ya;li.querySelectorAll('button').forEach(b=>b.disabled=false);st.textContent='No le ha llegado. Prueba otra vez.';return false}
 $('dudas').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const id=b.closest('[data-c]').dataset.c;contesta(id,String(dudas().find(c=>c.id===id)?.opciones?.[+b.dataset.o]||''))});
 $('dudas').addEventListener('submit',e=>{e.preventDefault();contesta(e.target.closest('[data-c]').dataset.c,e.target.querySelector('textarea').value.trim())});
-$('ets').addEventListener('click',e=>{const b=e.target.closest('[data-duda]');if(!b)return;const c=dudas().find(x=>x.de===b.dataset.duda);location.hash='asuntos';setTimeout(()=>document.querySelector(`[data-c="${CSS.escape(c?.id||'')}"]`)?.scrollIntoView({block:'center'}),60)});
+$('ets').addEventListener('click',e=>{const b=e.target.closest('[data-duda]');if(!b)return;const c=dudas().find(x=>x.de===b.dataset.duda);irA('asuntos');setTimeout(()=>document.querySelector(`[data-c="${CSS.escape(c?.id||'')}"]`)?.scrollIntoView({block:'center'}),60)});
 /* ---------- Vida de la oficina: los paseos con texto son conversaciones reales ---------- */
 const espera=s=>new Promise(r=>setTimeout(r,s*1000));let ocupado=false,prox=Date.now()+5000,uso=Date.now();['pointerdown','keydown','scroll'].forEach(n=>addEventListener(n,()=>uso=Date.now(),{passive:true}));
 async function vida(){if(ocupado||document.hidden||!window.THREE||!escena.lleva)return;ocupado=true;try{
@@ -404,8 +404,10 @@ async function vida(){if(ocupado||document.hidden||!window.THREE||!escena.lleva)
 setInterval(vida,1500);window.oficina={dudas,quien,hay:()=>!!consultas,en:id=>escena.en?.(id)};
 /* ---------- Pestañas del móvil ---------- */
 const TABS=['oficina','asuntos','equipo','encargos','ajustes'];
-function pestana(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'oficina';document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t});addEventListener('hashchange',pestana);pestana();
+/* Sin tocar la dirección al cambiar de pestaña: en la app instalada, iOS retira el permiso del micrófono si cambia el # */
+function irA(h){const t=TABS.includes(h)?h:'oficina';document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)irA(b.dataset.t)});
+const pestana=()=>irA(location.hash.slice(1));addEventListener('hashchange',pestana);window.irA=irA;pestana();
 /* ---------- Datos ---------- */
 $('asub').textContent='Cargando…';
 addEventListener('oficina:dentro',()=>{const D=window.datos;db={doc:p=>{const [c,...i]=p.split('/'),f=d=>D.guarda(c,i.join('/'),d);return {set:f,update:f}}};
